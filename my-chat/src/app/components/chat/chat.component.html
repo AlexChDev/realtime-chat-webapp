@@ -1,0 +1,8 @@
+<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+
+<div *ngIf=allInputsSet() class="container">
+  <div class="row clearfix">
+          <app-channels [author]="author" [baseUrl]="baseUrl" [showChannel]="channel" [showSearch]="search" [clickFunction]="clickFunction"></app-channels>
+  </div>
+</div>
+

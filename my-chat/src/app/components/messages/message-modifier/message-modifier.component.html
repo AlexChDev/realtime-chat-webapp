@@ -1,0 +1,7 @@
+<div *ngIf="message">
+  <div>
+    <input class="m-lg-2" id="message" [(ngModel)]="message.body" placeholder="Message" (keydown.enter)="modifyMessage(message)">
+    <button class="btn btn-sm px-2 btn-outline-primary" (click)="modifyMessage(message)">Done</button>
+    <button class="btn btn-sm px-2 btn-outline-primary" (click)="cancel()">Cancel</button>
+  </div>
+</div>

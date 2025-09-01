@@ -1,0 +1,11 @@
+<div id="plist" class="people-list">
+  <ul class="list-unstyled chat-list mt-2 mb-0" >
+    <li class="clearfix" >
+      <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="avatar">
+      <div class="about">
+        <div class="name">{{channel?.name}}</div>
+        <div *ngIf="unreadMessages" class="status"> <i class="fa fa-circle offline"></i>{{unreadMessages}}</div>
+      </div>
+    </li>
+  </ul>
+</div>

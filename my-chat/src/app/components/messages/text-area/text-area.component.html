@@ -1,0 +1,35 @@
+<div class="chat-box bg-white">
+  <div *ngIf="parentMessage" class="flex-shrink-1 bg-light rounded py-2 px-3 ml-3">
+    <div class="d-flex justify-content-end">
+      <i class="fa fa-times-circle" (click)="cancelReply()"></i>
+    </div>
+    <div class="font-weight-bold mb-1" style="text-align: left;">{{ parentMessage.author }}</div>
+    <hr class="mt-1 mb-1">
+    {{ parentMessage.body }}
+  </div>
+  <a *ngIf="metadata" [href]="metadata.url" class="link-preview border p-3 rounded mb-3" style="max-width: 600px; max-height: 120px; overflow: hidden; display: block;">
+    <div class="row">
+      <div class="col-md-3">
+        <!-- Immagine -->
+        <img src="{{ metadata.image }}" alt="Logo del sito" class="img-fluid" style="max-width: 100%; max-height: 100%;">
+      </div>
+      <div class="col-md-9">
+        <!-- Titolo e Descrizione -->
+        <h5 class="card-title">{{ metadata.title }}</h5>
+        <p class="card-text" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ metadata.description }}</p>
+        <!-- Non è necessario includere il link qui -->
+      </div>
+    </div>
+  </a>
+  <div class="input-group">
+    <input type="text" [(ngModel)]="messageText" class="form-control border no-shadow no-rounded" placeholder="Type your message here" (keyup.enter)="onEnterKey()" (input)="onInputChange()">
+    <span class="input-group-btn">
+      <button class="btn btn-primary no-rounded" type="button" (click)="uploadInput.click()">Upload file</button>
+      <input type="file" #uploadInput style="display:none" (change)="onFileSelected($event)">
+      <button class="btn btn-success no-rounded send-button" type="button" (click)="onSendClick()">Send</button>
+    </span>
+  </div>
+  <div *ngIf="fileUploaded">
+    <i class="fas fa-check-circle text-success"></i> File Uploaded
+  </div>
+</div>
